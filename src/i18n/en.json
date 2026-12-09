@@ -18,7 +18,7 @@
     "ctaTitle": "Ready for your next tattoo?",
     "ctaDescription": "Let's bring your vision to life. Book a free consultation and let's create something unique together.",
     "ctaButton": "Book a Session",
-    "aboutFooter": "Multidisciplinary artist specializing in botanical tattoos, handmade ceramics, and visual art. Every piece tells a story.",
+    "aboutFooter": "Multidisciplinary artist in Villa Urquiza, Buenos Aires. Specializing in botanical color tattoos, cover ups, handmade ceramics, and visual art.",
     "email": "Email",
     "rights": "All rights reserved.",
     "madeWith": "Made with",
@@ -27,7 +27,9 @@
   "home": {
     "title": "Niki Peppers",
     "subtitle": "Multidisciplinary artist",
-    "heroTitle": "Be inspired by nature.",
+    "seoTitle": "Niki Peppers — Botanical Tattoo & Multidisciplinary Artist in Buenos Aires",
+    "seoDescription": "Private botanical tattoo studio in Villa Urquiza, Buenos Aires. Color botanical tattoos, flora & fauna, cover ups, handmade ceramics, and paintings by Niki Peppers.",
+    "heroTitle": "Botanical tattoo in Buenos Aires.",
     "viewMore": "View more",
     "wordsliderhero": " Art * Painting * Tattoos * Ceramics * Murals * Designs *",
     "viewWorks": "View Works",
@@ -80,8 +82,17 @@
     "description": "Explore a curated selection of Niki's most compelling botanical tattoos, expressive paintings, and unique ceramic pieces."
   },
   "tattoos": {
-    "title": "Tattoo Gallery",
-    "description": "Tattoos are a way to carry the beauty of nature with us, not just as a memory.",
+    "title": "Botanical Tattoo in Buenos Aires",
+    "seoTitle": "Botanical Tattoo in Buenos Aires — Tattoo Gallery | Niki Peppers",
+    "seoDescription": "Portfolio of color botanical tattoos, flora, fauna, and cover ups in Villa Urquiza, Buenos Aires. Custom designs by Niki Peppers. Book your session.",
+    "description": "Color botanical tattoos, flora, fauna, and cover ups crafted at my private studio in Villa Urquiza, Buenos Aires. Every design is custom-made.",
+    "seo": {
+      "title": "Color botanical tattoos in Villa Urquiza, Buenos Aires",
+      "col1Title": "Custom botanical designs & cover ups",
+      "col1Text": "Each botanical tattoo is custom-designed around your anatomy and story: flowers, leaves, native flora, fauna, and organic full-color compositions. I also create botanical cover ups to transform existing tattoos into new artwork.",
+      "col2Title": "Private studio in Villa Urquiza (CABA)",
+      "col2Text": "I work from my private studio in Villa Urquiza, Buenos Aires, by appointment only so every session has a calm, dedicated atmosphere. Reach out via the contact page with your idea, placement, and approximate size."
+    },
     "filters": {
       "all": "All",
       "botanical": "Botanical",
@@ -223,7 +234,7 @@
         "payments": "Common digital methods and bank transfers are accepted. Details will be provided during booking."
       },
       "general": {
-        "location": "Based in Buenos Aires (Capital Federal), Argentina. Some projects can be arranged remotely—feel free to ask.",
+        "location": "My private studio is located in Villa Urquiza, Buenos Aires (CABA), Argentina. Sessions are by appointment only, and the exact address is shared upon booking. Some painting and ceramic commissions can also be arranged remotely.",
         "reply": "I typically respond within 1–3 business days. If it's urgent, mention it in your message."
       }
     },

@@ -1,9 +1,10 @@
 ---
-const { lang, t, ns = '' } = Astro.props as { lang?: string; t: any; ns?: string };
+import { localePath } from '../../i18n/utils';
+const { lang = 'es', t, ns = '' } = Astro.props as { lang?: string; t: any; ns?: string };
 const subtitle = t(`${ns}.ctaSubtitle`) || t(`${ns}.ctaDescription`);
 // The contact form opens with this page's service already chosen.
 const service = ({ tattoos: 'tattoos', artworks: 'works', ceramics: 'ceramics', murals: 'murals' } as Record<string, string>)[ns];
-const href = `/${lang === 'en' ? '' : lang + '/'}contact${service ? `?service=${service}` : ''}`;
+const href = `${localePath(lang, 'contact')}${service ? `?service=${service}` : ''}`;
 ---
 
 <section class="py-20 px-4 bg-neutral-50 border-y border-neutral-200">

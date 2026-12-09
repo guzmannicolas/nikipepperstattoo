@@ -63,3 +63,15 @@ export function covers(section: Section, count: number, category?: string): Imag
 export function cover(section: Section, category?: string): ImageMetadata | null {
 	return covers(section, 1, category)[0] ?? null;
 }
+
+/** Builds a localized, SEO-descriptive alt text for a tattoo gallery image. */
+export function tattooAlt(title: string, categories: string, lang: "en" | "es"): string {
+	const t = title.trim();
+	const c = categories.trim();
+	if (lang === "es") {
+		const style = c ? `Tattoo ${c}` : "Tattoo";
+		return t ? `${t} — ${style} por Niki Peppers en Buenos Aires` : `${style} por Niki Peppers en Buenos Aires`;
+	}
+	const style = c ? `${c} tattoo` : "Tattoo";
+	return t ? `${t} — ${style} by Niki Peppers in Buenos Aires` : `${style} by Niki Peppers in Buenos Aires`;
+}

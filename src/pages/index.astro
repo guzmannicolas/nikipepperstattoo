@@ -12,7 +12,7 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
 
-<Layout title={`${t("home.title")} - ${t("home.subtitle")}`}>
+<Layout title={t("home.seoTitle")} description={t("home.seoDescription")}>
 	<!-- Hero Section (componentized) -->
 	<HeroSection lang={lang} t={t} />
 

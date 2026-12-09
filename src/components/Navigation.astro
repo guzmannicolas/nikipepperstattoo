@@ -1,21 +1,17 @@
 ---
-import { getLangFromUrl, useTranslations, languages } from "../i18n/utils";
+import { getLangFromUrl, useTranslations, languages, defaultLang, localePath } from "../i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
 // Get current path without language prefix
 const currentPath =
-	Astro.url.pathname.replace(`/${lang}`, "").replace("/es", "") || "/";
+	Astro.url.pathname.replace(/^\/(en|es)(?=\/|$)/, "") || "/";
 
 // Helpers to compute hrefs and active state (compare against path without lang)
-const stripPath = (p: string) => (p || "/").replace(/\/+$|\/+$/g, "");
 const stripped = currentPath || "/";
 
-const hrefFor = (base: string) => {
-	if (!base) return `/${lang === "en" ? "" : lang + "/"}`;
-	return `/${lang === "en" ? "" : lang + "/"}${base}`.replace(/\/\//g, "/");
-};
+const hrefFor = (base: string) => localePath(lang, base);
 
 const isActive = (base: string) => {
 	if (!base) return stripped === "/" || stripped === "";
@@ -31,7 +27,7 @@ const isActive = (base: string) => {
 	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-50">
 		<div class="flex justify-between items-center h-20">
 			<a
-				href={`/${lang === "en" ? "" : lang + "/"}`}
+				href={localePath(lang)}
 				class="relative z-10"
 			>
 				<img
@@ -90,7 +86,7 @@ const isActive = (base: string) => {
 						Object.entries(languages).map(([l, label]) => (
 							<a
 								href={
-									l === "en"
+									l === defaultLang
 										? currentPath
 										: `/${l}${currentPath}`
 								}
@@ -170,7 +166,7 @@ const isActive = (base: string) => {
 			{
 				Object.entries(languages).map(([l, label]) => (
 					<a
-						href={l === "en" ? currentPath : `/${l}${currentPath}`}
+						href={l === defaultLang ? currentPath : `/${l}${currentPath}`}
 						class:list={[
 							"px-4 py-2 rounded-full text-lg font-medium transition-colors",
 							l === lang

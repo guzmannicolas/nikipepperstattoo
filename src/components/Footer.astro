@@ -1,5 +1,5 @@
 ---
-import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import { getLangFromUrl, useTranslations, localePath } from '../i18n/utils';
 import { profile, socials, localized } from '../lib/profile';
 import { Image } from 'astro:assets';
 import logoSrc from '../assets/home/titulo-header.png';
@@ -7,8 +7,7 @@ import logoSrc from '../assets/home/titulo-header.png';
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-const hrefFor = (base: string) =>
-	`/${lang === 'en' ? '' : lang + '/'}${base}`.replace(/\/\//g, '/');
+const hrefFor = (base: string) => localePath(lang, base);
 
 const navLinks = [
 	{ key: 'nav.tattoos', href: hrefFor('tattoos') },
@@ -50,7 +49,7 @@ const aboutLinks = [
 
 			<!-- Column 1: Brand -->
 			<div class="lg:col-span-1">
-				<a href={`/${lang === 'en' ? '' : lang + '/'}`} class="inline-block mb-4">
+				<a href={localePath(lang)} class="inline-block mb-4">
 					<Image
 						src={logoSrc}
 						alt="Niki Peppers"

@@ -18,7 +18,7 @@
     "ctaTitle": "¿Lista para tu próximo tatuaje?",
     "ctaDescription": "Hagamos realidad tu idea. Agendá una consulta gratuita y creemos algo único juntas.",
     "ctaButton": "Agendar Consulta",
-    "aboutFooter": "Artista multidisciplinaria especializada en tatuajes botánicos, cerámica artesanal y arte visual. Cada pieza cuenta una historia.",
+    "aboutFooter": "Artista multidisciplinaria en Villa Urquiza, Buenos Aires. Especializada en tattoo botánico a color, cover ups, cerámica artesanal y arte visual.",
     "email": "Email",
     "rights": "Todos los derechos reservados.",
     "madeWith": "Hecho con",
@@ -27,7 +27,9 @@
   "home": {
     "title": "Niki Peppers",
     "subtitle": "Artista multidisciplinaria",
-    "heroTitle": "Déjate inspirar por la naturaleza.",
+    "seoTitle": "Niki Peppers — Tattoo Botánico y Tatuajes a Color en Buenos Aires",
+    "seoDescription": "Estudio privado de tattoo botánico en Villa Urquiza, Buenos Aires. Tatuajes botánicos a color, flora y fauna, cover ups, cerámica artesanal y pintura por Niki Peppers.",
+    "heroTitle": "Tattoo botánico en Buenos Aires.",
     "viewMore": "Ver más",
     "wordsliderhero": " Arte * Pintura * Tatuajes * Cerámica * Murales * Diseños *",
     "viewWorks": "Ver Trabajos",
@@ -80,8 +82,17 @@
     "description": "Explora una selección curada de los tatuajes botánicos más cautivadores de Niki, pinturas expresivas y piezas de cerámica únicas."
   },
   "tattoos": {
-    "title": "Galería de Tatuajes",
-    "description": "Los tatuajes son una forma de llevar con nosotros la belleza de la naturaleza, no solo como un recuerdo, sino como una parte integral de lo que somos.",
+    "title": "Tattoo Botánico en Buenos Aires",
+    "seoTitle": "Tattoo Botánico en Buenos Aires — Galería de Tatuajes | Niki Peppers",
+    "seoDescription": "Portfolio de tattoo botánico a color, flora, fauna y cover ups en Villa Urquiza, Buenos Aires. Diseños personalizados por Niki Peppers. Reservá tu turno.",
+    "description": "Tatuajes botánicos a color, flora, fauna y cover ups realizados en mi estudio privado de Villa Urquiza, Buenos Aires. Cada diseño nace de un proceso personalizado.",
+    "seo": {
+      "title": "Tatuajes botánicos a color en Villa Urquiza, Buenos Aires",
+      "col1Title": "Diseños botánicos y cover ups a medida",
+      "col1Text": "Cada tattoo botánico se diseña de forma personalizada según la anatomía y la historia de quien lo lleva: flores, hojas, plantas nativas, fauna y composiciones orgánicas a todo color. También realizo cover ups botánicos para transformar tatuajes anteriores en piezas nuevas.",
+      "col2Title": "Estudio privado en Villa Urquiza (CABA)",
+      "col2Text": "Atiendo en mi estudio privado en Villa Urquiza, Ciudad de Buenos Aires, únicamente con turno previo para garantizar un espacio tranquilo, cuidado y dedicado a tu sesión. Escribime desde la sección de contacto con tu idea, zona del cuerpo y tamaño aproximado."
+    },
     "filters": {
       "all": "Todos",
       "botanical": "Botánico",
@@ -222,7 +233,7 @@
         "payments": "Acepto medios digitales comunes y transferencias. Los detalles se comparten al agendar."
       },
       "general": {
-        "location": "Estoy en Capital Federal, Argentina. Algunos proyectos se pueden coordinar a distancia—preguntame sin problema.",
+        "location": "Mi estudio privado está en Villa Urquiza, Buenos Aires (CABA), Argentina. Atiendo únicamente con turno previo y la dirección exacta se comparte al confirmar la reserva. Algunos proyectos de pintura o cerámica también se coordinan a distancia.",
         "reply": "Suelo responder en 1–3 días hábiles. Si es urgente, aclaralo en el mensaje."
       }
     },

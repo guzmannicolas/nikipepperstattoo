@@ -100,14 +100,16 @@ const HeroSectionLogic: React.FC<HeroProps> = ({ title, wordsliderhero, ctaPrima
               className="text-6xl sm:text-6xl md:text-6xl lg:text-7xl font-serif text-neutral-900 mb-8 tracking-tight leading-[1.1]"
               variants={itemVariants}
             >
-              {title.split(' ').map((word, i) => (
-                <motion.span
-                  key={i}
-                  className="inline-block mr-3 md:mr-4"
-                  variants={itemVariants}
-                >
-                  {word}
-                </motion.span>
+              {title.split(' ').map((word, i, arr) => (
+                <React.Fragment key={i}>
+                  <motion.span
+                    className="inline-block mr-3 md:mr-4"
+                    variants={itemVariants}
+                  >
+                    {word}
+                  </motion.span>
+                  {i < arr.length - 1 ? ' ' : ''}
+                </React.Fragment>
               ))}
             </motion.h1>
 
@@ -117,13 +119,13 @@ const HeroSectionLogic: React.FC<HeroProps> = ({ title, wordsliderhero, ctaPrima
               variants={itemVariants}
             >
               <a
-                href={`/${lang === 'en' ? '' : lang + '/'}works`}
+                href={lang === 'en' ? '/en/works' : '/works'}
                 className="px-8 py-4 rounded-full font-semibold transition-all border-2 text-center w-full sm:w-auto transform hover:scale-105 bg-green-500 text-white border-transparent hover:bg-green-600"
               >
                 {ctaPrimary}
               </a>
               <a
-                href={`/${lang === 'en' ? '' : lang + '/'}contact`}
+                href={lang === 'en' ? '/en/contact' : '/contact'}
                 className="px-8 py-4 rounded-full font-semibold transition-all border-2 text-center w-full sm:w-auto transform hover:scale-105 bg-white text-black border-neutral-200 hover:border-green-400"
               >
                 {ctaSecondary}

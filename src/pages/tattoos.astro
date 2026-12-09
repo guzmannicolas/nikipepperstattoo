@@ -6,8 +6,10 @@ import FilterButtons from "../components/buttons/FilterButtons.astro";
 import HeroTitlePages from "../components/sections/HeroTitlePages.astro";
 import Gallery from "../components/ui/Gallery.astro";
 import CTASection from "../components/calltoaction/CTASection.astro";
+import TattooSeoSection from "../components/sections/tattoos/TattooSeoSection.astro";
 import tattoosData from "../data/tattoos.json";
 import { filterButtons } from "../lib/categories";
+import { tattooAlt } from "../lib/portfolio";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -33,7 +35,7 @@ let galleryItems = tattoosData.items.map((item) => {
 	return {
 		image,
 		title: localizedTitle,
-		alt: item.images && item.images[0] ? item.images[0].alt || "" : "",
+		alt: tattooAlt(localizedTitle, localizedCategories, lang),
 		categories: item.category,
 		displayCategories: localizedCategories,
 	};
@@ -61,8 +63,8 @@ const tattoosGallerySchema = {
 ---
 
 <Layout
-	title={`${t("tattoos.title")} - Niki Peppers`}
-	description={t("tattoos.description")}
+	title={t("tattoos.seoTitle")}
+	description={t("tattoos.seoDescription")}
 	pageSchema={tattoosGallerySchema}
 >
 	<section class="py-29 px-4 max-w-7xl mx-auto">
@@ -85,6 +87,9 @@ const tattoosGallerySchema = {
 			</div>
 		</Gallery>
 	</section>
+
+	<!-- SEO / Studio Context Section -->
+	<TattooSeoSection t={t} />
 
 	<!-- CTA Section (componentized) -->
 	<CTASection lang={lang} t={t} ns="tattoos" />

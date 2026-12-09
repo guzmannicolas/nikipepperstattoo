@@ -9,7 +9,7 @@
  */
 
 import StylesSectionLogic from "./StylesSectionLogic";
-import { getLangFromUrl } from "../../../i18n/utils";
+import { getLangFromUrl, localePath } from "../../../i18n/utils";
 import { cover } from "../../../lib/portfolio";
 import { categoriesWithItems, type Lang } from "../../../lib/categories";
 
@@ -22,8 +22,7 @@ const { t } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 
 // Helper to handle URL prefixing for multi-language support
-const basePath = typeof lang === "string" && lang !== "en" ? `/${lang}` : "";
-const tattoosHref = `${basePath}/tattoos`;
+const tattoosHref = localePath(lang, "tattoos");
 
 /**
  * Featured styles: tattoo categories from the CMS that have a description and a filter

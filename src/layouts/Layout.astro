@@ -4,7 +4,7 @@ import { profile, socials, postalAddress } from "../lib/profile";
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
 import LoadingSplash from '../components/animation/loading/LoadingSplash.astro';
-import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import { getLangFromUrl, useTranslations, defaultLang, localePath } from '../i18n/utils';
 import { ViewTransitions } from 'astro:transitions';
 import Analytics from '@vercel/analytics/astro';
 
@@ -17,34 +17,41 @@ interface Props {
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-const { title, description = 'Tattoo artist, ceramist, and visual artist', image, pageSchema } = Astro.props;
+const defaultDescription = lang === 'es'
+	? 'Artista multidisciplinaria en Villa Urquiza, Buenos Aires: tattoo botánico a color, cover ups, cerámica artesanal y pintura.'
+	: 'Multidisciplinary artist in Villa Urquiza, Buenos Aires: botanical color tattoos, cover ups, handmade ceramics, and paintings.';
+const { title, description = defaultDescription, image, pageSchema } = Astro.props;
 
 const siteUrl = 'https://nikipeppers.com';
 const currentPath = Astro.url.pathname;
-const isHome = currentPath === '/' || currentPath === '/es' || currentPath === '/es/';
+const withoutLang = currentPath.replace(/^\/(en|es)(?=\/|$)/, '') || '/';
+const isHome = withoutLang === '/';
 const ogImage = image ?? `${siteUrl}/images/home/background-hero.avif`;
 const canonicalUrl = siteUrl + currentPath;
 
-let enUrl: string;
-let esUrl: string;
-if (lang === 'es') {
-	const withoutEs = currentPath.replace(/^\/es/, '') || '/';
-	enUrl = siteUrl + withoutEs;
-	esUrl = siteUrl + currentPath;
-} else {
-	enUrl = siteUrl + currentPath;
-	esUrl = siteUrl + '/es' + (currentPath === '/' ? '/' : currentPath);
-}
+const esUrl = siteUrl + withoutLang;
+const enUrl = siteUrl + '/en' + (withoutLang === '/' ? '/' : withoutLang);
 
 const localBusinessSchema = {
 	'@context': 'https://schema.org',
 	'@type': 'TattooParlor',
 	name: 'Niki Peppers Tattoo',
-	url: siteUrl,
+	url: lang === defaultLang ? siteUrl : `${siteUrl}/en/`,
 	email: profile.email,
 	image: ogImage,
-	description: 'Multidisciplinary artist specializing in botanical tattoos, handmade ceramics, and visual art.',
+	description: defaultDescription,
 	address: postalAddress(),
+	areaServed: {
+		'@type': 'City',
+		name: 'Buenos Aires',
+	},
+	knowsAbout: [
+		'Tattoo botánico',
+		'Botanical tattoo',
+		'Tatuajes a color',
+		'Cover up tattoo',
+		'Cerámica artesanal',
+	],
 	sameAs: socials.map((s) => s.href),
 };
 ---
@@ -64,7 +71,7 @@ const localBusinessSchema = {
 		<!-- Open Graph -->
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content="Niki Peppers" />
-		<meta property="og:locale" content={lang === 'es' ? 'es_AR' : 'en_AU'} />
+		<meta property="og:locale" content={lang === 'es' ? 'es_AR' : 'en_US'} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:image" content={ogImage} />
@@ -78,9 +85,9 @@ const localBusinessSchema = {
 
 		<!-- Canonical & hreflang -->
 		<link rel="canonical" href={canonicalUrl} />
-		<link rel="alternate" hreflang="en" href={enUrl} />
 		<link rel="alternate" hreflang="es" href={esUrl} />
-		<link rel="alternate" hreflang="x-default" href={enUrl} />
+		<link rel="alternate" hreflang="en" href={enUrl} />
+		<link rel="alternate" hreflang="x-default" href={esUrl} />
 
 		<!-- Preload LCP image on home page only -->
 		{isHome && <link rel="preload" as="image" href="/images/home/background-hero.avif" type="image/avif" fetchpriority="high" />}
@@ -123,11 +130,11 @@ const localBusinessSchema = {
 				localStorage.setItem('preferred-language', saved);
 				document.cookie = 'preferred-language=' + saved + '; path=/; max-age=31536000';
 
-				// Redirect
-				if (saved === 'es') {
-					window.location.replace('/es/');
+				// Redirect to English only when explicitly preferred or browser is English
+				if (saved === 'en') {
+					window.location.replace('/en/');
 				}
-				// If 'en', stay on / (already the English home)
+				// If 'es', stay on / (Spanish home)
 			})();
 		</script>
 		<LoadingSplash />

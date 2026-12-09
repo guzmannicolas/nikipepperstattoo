@@ -1,11 +1,11 @@
 ---
 import AboutPreviewSectionLogic from "./AboutPreviewSectionLogic";
 import aboutImage from "../../../assets/home/Niki-about-me.avif";
+import { localePath } from "../../../i18n/utils";
 
 const { lang, t } = Astro.props;
 
-const basePath = typeof lang === 'string' && lang !== 'en' ? `/${lang}` : '';
-const biographyHref = `${basePath}/biography`;
+const biographyHref = localePath(lang, "biography");
 ---
 
 <AboutPreviewSectionLogic

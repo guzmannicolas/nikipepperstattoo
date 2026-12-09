@@ -1,5 +1,5 @@
 ---
-import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+import { getLangFromUrl, useTranslations, localePath } from "../../i18n/utils";
 import { cover } from "../../lib/portfolio";
 
 const bioGlob     = import.meta.glob('/src/assets/home/*.avif', { eager: true });
@@ -13,43 +13,42 @@ const muralsHero  = cover("murals");
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-const basePath = lang === "en" ? "" : `${lang}/`;
 
 const pathSegments = Astro.url.pathname.replace(/\/+$/, "").split("/").filter(Boolean);
-const currentSlug = pathSegments[0] === "es" ? pathSegments[1] ?? "index" : pathSegments[0] ?? "index";
+const currentSlug = (pathSegments[0] === "en" || pathSegments[0] === "es") ? pathSegments[1] ?? "index" : pathSegments[0] ?? "index";
 
 const cards = [
   {
     slug: "tattoos",
-    href: `/${basePath}tattoos`,
+    href: localePath(lang, "tattoos"),
     title: t("artworks.exploreTattoos"),
     img: tattooHero,
     alt: t("tattoos.title"),
   },
   {
     slug: "ceramics",
-    href: `/${basePath}ceramics`,
+    href: localePath(lang, "ceramics"),
     title: t("artworks.exploreCeramics"),
     img: ceramicHero,
     alt: t("ceramics.title"),
   },
   {
     slug: "biography",
-    href: `/${basePath}biography`,
+    href: localePath(lang, "biography"),
     title: t("artworks.exploreAbout"),
     img: bioHero,
     alt: t("biography.title"),
   },
   {
     slug: "works",
-    href: `/${basePath}works`,
+    href: localePath(lang, "works"),
     title: t("artworks.title"),
     img: worksHero,
     alt: t("artworks.title"),
   },
   {
     slug: "murals",
-    href: `/${basePath}murals`,
+    href: localePath(lang, "murals"),
     title: t("murals.title"),
     img: muralsHero,
     alt: t("murals.title"),

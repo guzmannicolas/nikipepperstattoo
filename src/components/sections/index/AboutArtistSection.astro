@@ -1,9 +1,10 @@
 ---
 import AboutArtistSectionLogic from "./AboutArtistSectionLogic";
+import { localePath } from "../../../i18n/utils";
 
 const { lang, t } = Astro.props;
 
-const buttonHref = `/${lang === 'en' ? '' : lang + '/'}biography`;
+const buttonHref = localePath(lang, "biography");
 ---
 
 <AboutArtistSectionLogic
